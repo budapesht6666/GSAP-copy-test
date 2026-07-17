@@ -3,115 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Animate anything — GSAP hero</title>
+  <title>Animate Anything — GSAP hero copy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Promo banner -->
-  <div class="promo-banner">
-    Join our CodeTV Hackathon &amp; win swag!
-  </div>
+  <section class="home-hero" data-block="home-hero">
+    <!-- squiggle: parallax-follows the cursor via gsap.quickTo -->
+    <svg id="home-hero-squiggle" class="home-hero__squiggle" viewBox="0 0 1200 300" fill="none" aria-hidden="true">
+      <path d="M-40 150 C 120 40, 240 260, 400 150 S 680 40, 840 150 S 1120 260, 1280 150"
+            stroke="url(#squiggle-grad)" stroke-width="2" stroke-linecap="round" />
+      <defs>
+        <linearGradient id="squiggle-grad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0ae448" stop-opacity="0" />
+          <stop offset="0.5" stop-color="#0ae448" stop-opacity="0.55" />
+          <stop offset="1" stop-color="#0ae448" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+    </svg>
 
-  <div class="page">
-    <!-- Header -->
-    <header class="header">
-      <a href="#" class="logo" data-reveal>gsap</a>
-      <button class="menu-btn" type="button" data-reveal>
-        <span>Menu</span>
-        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <line x1="4" y1="8" x2="20" y2="8" />
-          <line x1="4" y1="16" x2="20" y2="16" />
-        </svg>
-      </button>
-    </header>
+    <div class="container">
+      <div class="home-hero__inner">
+        <div class="home-hero__heading">
+          <h1 class="visually-hidden">Animate Anything</h1>
 
-    <!-- Hero -->
-    <main class="hero">
-      <div class="hero__stage">
-        <h1 class="title" aria-label="Animate anything">
-          <span class="title__line title__line--1 split">Animate</span>
-          <span class="title__line title__line--2 split">anything</span>
-        </h1>
+          <div id="home-hero-heading" class="home-hero__heading-text" aria-hidden="true">
 
-        <!-- Decorative 3D-ish shapes -->
-        <div class="shape shape--cross" data-depth="0.05" aria-hidden="true">
-          <div class="shape__inner">
-            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="gradCross" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ff9d2f" />
-                  <stop offset="55%" stop-color="#ff5e3a" />
-                  <stop offset="100%" stop-color="#ff3d81" />
-                </linearGradient>
-                <filter id="softCross" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#ff3d81" flood-opacity="0.35" />
-                </filter>
-              </defs>
-              <g filter="url(#softCross)">
-                <rect x="46" y="6" width="28" height="108" rx="14" fill="url(#gradCross)" transform="rotate(45 60 60)" />
-                <rect x="46" y="6" width="28" height="108" rx="14" fill="url(#gradCross)" transform="rotate(-45 60 60)" />
-                <rect x="46" y="6" width="28" height="40" rx="14" fill="#ffffff" opacity="0.18" transform="rotate(45 60 60)" />
-              </g>
-            </svg>
+            <!-- ───────────────── ANIMATE ───────────────── -->
+            <span class="home-hero__animate">
+
+              <!-- char1: A — clip flips on rotationX -->
+              <span class="a">
+                <span class="clip"><span>A</span></span>
+              </span>
+
+              <!-- char2: n — windmill flies in, circles rise, glyph flips -->
+              <span class="n">
+                <div class="home-hero__flair home-hero__flair--windmill">
+                  <svg viewBox="0 0 137 135" fill="none" aria-hidden="true">
+                    <g fill="url(#windmill-grad)">
+                      <path d="M68.5 67.5 H137 V135 A67.5 67.5 0 0 1 68.5 67.5 Z" />
+                      <path d="M68.5 67.5 H0 V0 A67.5 67.5 0 0 1 68.5 67.5 Z" />
+                      <path d="M68.5 67.5 V0 H137 A67.5 67.5 0 0 1 68.5 67.5 Z" opacity="0.75" />
+                      <path d="M68.5 67.5 V135 H0 A67.5 67.5 0 0 1 68.5 67.5 Z" opacity="0.75" />
+                    </g>
+                    <defs>
+                      <linearGradient id="windmill-grad" x1="0" y1="0" x2="137" y2="135" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#ff8709" />
+                        <stop offset="1" stop-color="#ff3d81" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+
+                <div class="home-hero__flair home-hero__flair--circles">
+                  <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="60" r="58" stroke="#0ae448" stroke-width="3" />
+                    <circle cx="60" cy="60" r="38" stroke="#0ae448" stroke-width="3" opacity="0.6" />
+                    <circle cx="60" cy="60" r="18" fill="#0ae448" />
+                  </svg>
+                </div>
+
+                <span class="clip">
+                  <span class="flip">
+                    <span class="flip__face">n</span>
+                    <span class="flip__face flip__face--back">n</span>
+                  </span>
+                </span>
+              </span>
+
+              <!-- char3: i — drops in from above -->
+              <span class="i">
+                <span class="clip"><span>i</span></span>
+              </span>
+
+              <!-- char4: m — slides in from the left (nested inside char5) -->
+              <span class="m">
+                <span class="clip"><span>m</span></span>
+              </span>
+
+              <!-- char5: a2 — star sweeps across, then drops -->
+              <span class="a2">
+                <div class="home-hero__flair home-hero__flair--star">
+                  <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <path d="M50 0 C 54 32, 68 46, 100 50 C 68 54, 54 68, 50 100 C 46 68, 32 54, 0 50 C 32 46, 46 32, 50 0 Z"
+                          fill="url(#star-grad)" />
+                    <defs>
+                      <linearGradient id="star-grad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#fdd835" />
+                        <stop offset="1" stop-color="#ff8709" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <span class="clip"><span>a</span></span>
+              </span>
+
+              <!-- char6: t — slot machine: 1-0-0 rolls through, then t lands -->
+              <span class="t">
+                <span class="clip">
+                  <span>t</span>
+                  <span class="digits">
+                    <span>1</span>
+                    <span>0</span>
+                    <span>0</span>
+                  </span>
+                </span>
+              </span>
+
+              <!-- char7: e — rises with t -->
+              <span class="e">
+                <span class="clip"><span>e</span></span>
+              </span>
+            </span>
+
+            <!-- ───────────────── ANYTHING ───────────────── -->
+            <span class="home-hero__anything">
+
+              <!-- char8: A — two stacked copies rolling on keyframes -->
+              <span class="a">
+                <span>A</span>
+                <span>A</span>
+              </span>
+
+              <!-- char9: n — same roll, staggered -->
+              <span class="n">
+                <span>n</span>
+                <span>n</span>
+              </span>
+
+              <!-- char10: y — 3D flip in -->
+              <span class="y">
+                <span>y</span>
+              </span>
+
+              <!-- char11: t — lightning bolt draws, then t pops -->
+              <span class="t">
+                <div class="home-hero__flair home-hero__flair--bolt">
+                  <svg viewBox="0 0 60 100" fill="none" aria-hidden="true">
+                    <rect id="bolt-rect" x="14" y="8" width="32" height="84" rx="6" fill="url(#bolt-grad)" opacity="0.25" />
+                    <path id="bolt-path" d="M34 6 L14 52 H28 L24 94 L46 44 H31 Z"
+                          stroke="#fdd835" stroke-width="3" stroke-linejoin="round" fill="none" />
+                    <defs>
+                      <linearGradient id="bolt-grad" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#fdd835" />
+                        <stop offset="1" stop-color="#ff8709" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                </div>
+                <span>t</span>
+              </span>
+
+              <!-- char12: the spring tumbles in (their class is --worm, but the asset is a spring) -->
+              <span class="h">
+                <div class="home-hero__flair home-hero__flair--worm">
+                  <img src="spring.svg" alt="" aria-hidden="true" />
+                </div>
+                <span><span>h</span></span>
+              </span>
+
+              <!-- char13: i — rotationX spin, then idle loop forever -->
+              <span class="i">
+                <span>i</span>
+              </span>
+
+              <!-- char14: n2 — slides in from the left -->
+              <span class="n2">
+                <span>n</span>
+              </span>
+
+              <!-- char15: g — elastic settle -->
+              <span class="g">
+                <span>g</span>
+              </span>
+            </span>
           </div>
         </div>
 
-        <div class="shape shape--spring" data-depth="0.09" aria-hidden="true">
-          <div class="shape__inner">
-            <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="gradSpring" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#b16bff" />
-                  <stop offset="100%" stop-color="#6a2bd9" />
-                </linearGradient>
-                <filter id="softSpring" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#6a2bd9" flood-opacity="0.4" />
-                </filter>
-              </defs>
-              <path
-                d="M14 78 C14 44 46 44 46 60 C46 82 20 82 20 52 C20 30 54 30 54 54 C54 84 26 86 30 44 C33 18 70 22 70 52
-                   L138 52 C150 52 150 34 138 34 C128 34 128 46 138 46 L150 46"
-                fill="none"
-                stroke="url(#gradSpring)"
-                stroke-width="15"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                filter="url(#softSpring)"
-              />
+        <a class="home-hero__button" href="#">
+          <span class="button__label">Get GSAP</span>
+          <span class="button__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <line x1="12" y1="5" x2="12" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <polyline points="6 12 12 18 18 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-          </div>
-        </div>
+          </span>
+        </a>
       </div>
-    </main>
+    </div>
+  </section>
 
-    <!-- Bottom flexbox -->
-    <footer class="hero-footer">
-      <div class="tagline" data-reveal>
-        <span class="brace brace--left" aria-hidden="true">{</span>
-        <p class="tagline__text">
-          <strong>GSAP</strong> – A wildly robust JavaScript animation library built for professionals
-        </p>
-        <span class="brace brace--right" aria-hidden="true">}</span>
-      </div>
-
-      <button class="cta" type="button" data-reveal>
-        <span>Get GSAP</span>
-        <span class="cta__circle" aria-hidden="true">
-          <svg viewBox="0 0 24 24">
-            <line x1="12" y1="5" x2="12" y2="17" />
-            <polyline points="6 12 12 18 18 12" />
-          </svg>
-        </span>
-      </button>
-    </footer>
-  </div>
-
-  <!-- GSAP + SplitText (free CDN, no auth token needed since Webflow made all plugins free) -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

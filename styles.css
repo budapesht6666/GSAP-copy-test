@@ -1,228 +1,194 @@
-/* ---------- Tokens ---------- */
+/* colours lifted from gsap.com's :root custom properties */
 :root {
-  --bg: #111111;
-  --text: #f5f1e8;      /* white / cream */
-  --muted: rgba(245, 241, 232, 0.65);
-  --green: #0ae448;     /* GSAP green (bright green) */
-  --line: rgba(245, 241, 232, 0.25);
-  --banner-h: 40px;
+  --green: #0ae448;   /* --color-shockingly-green */
+  --bg: #0e100f;      /* --color-just-black */
+  --text: #fffce1;    /* --color-surface-white */
 }
 
-* { box-sizing: border-box; }
-
-html, body { height: 100%; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Space Grotesk", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* ---------- Promo banner ---------- */
-.promo-banner {
-  height: var(--banner-h);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--green);
-  color: #04220f;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-align: center;
-  padding: 0 16px;
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
-/* ---------- Page shell ---------- */
-.page {
-  min-height: calc(100vh - var(--banner-h));
-  display: flex;
-  flex-direction: column;
-  padding: clamp(18px, 3vw, 34px) clamp(20px, 5vw, 64px);
-}
-
-/* ---------- Header ---------- */
-.header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-weight: 800;
-  font-style: italic;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  letter-spacing: -0.03em;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.menu-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font-size: 0.95rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.25s ease, background 0.25s ease;
-}
-.menu-btn:hover { border-color: var(--text); background: rgba(245, 241, 232, 0.06); }
-
-.menu-icon {
-  width: 20px; height: 20px;
-  stroke: var(--text);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-/* ---------- Hero ---------- */
-.hero {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 900px;           /* enables rotationX depth on letters */
-}
-
-.hero__stage {
+/* ── layout: values read off gsap.com's inline <style> ── */
+.home-hero {
+  overflow: hidden;
+  padding-top: 30vh;
+  padding-bottom: 2.1875rem;
   position: relative;
+}
+@media only screen and (min-width: 48rem) {
+  .home-hero { align-items: center; display: flex; padding-top: 12.5rem; padding-bottom: 12.5rem; }
+}
+@media only screen and (min-width: 77.5rem) {
+  .home-hero { min-height: 100vh; padding-top: 13.75rem; padding-bottom: 8.75rem; }
+}
+
+.container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
 }
 
-.title {
-  margin: 0;
-  text-align: center;
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  font-size: clamp(4rem, 20vw, 17rem);
-  /* Avoid kerning shift when SplitText splits characters */
-  font-kerning: none;
-  /* Hidden until JS reveals it — prevents a flash before fonts/split are ready */
-  opacity: 0;
+.home-hero__inner { position: relative; }
+
+.home-hero__heading {
+  padding-bottom: max(2.5rem, min(2.589vw + 1.8932rem, 5rem));
+  position: relative;
+  z-index: 1;
 }
 
-.title__line { display: block; }
-.title__line--2 {
-  /* second line pushed slightly to the right */
-  padding-left: 0.35em;
+/* ── the heading text: the structure the whole choreography addresses ──
+   Type scale is .heading-xl read off the original — the flair positions are
+   expressed in rem against it, so they only land if this matches. */
+.home-hero__heading-text {
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+  font-size: max(5.125rem, min(13.3333vw + 2rem, 18rem));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
 }
 
-/* Split characters get 3D transform origin */
-.title .char {
-  display: inline-block;
-  transform-origin: 50% 100%;
-  will-change: transform, opacity;
+/* JS reveals these with autoAlpha:1 — hidden until the timeline starts */
+.home-hero__heading-text > span {
+  display: flex;
+  visibility: hidden;
+  width: 100%;
+}
+.home-hero__heading-text > span:last-child { justify-content: flex-end; }
+.home-hero__heading-text > span span { display: block; position: relative; }
+.home-hero__heading-text > span span.clip { overflow: hidden; }
+
+.home-hero__animate .a,
+.home-hero__anything .i,
+.home-hero__anything .y {
+  perspective: 750px;
+  position: relative;
 }
 
-/* ---------- Decorative shapes ---------- */
-.shape {
+/* ── flair: positioning read off gsap.com's inline <style> ── */
+.home-hero__flair {
+  font-size: 0;
   position: absolute;
   pointer-events: none;
-  z-index: 3;
-  will-change: transform;
+  z-index: -1;
 }
-.shape__inner { will-change: transform; }
-.shape svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.home-hero__flair img,
+.home-hero__flair svg { height: 100%; width: 100%; }
 
-/* Orange-pink cross above "An" in Animate */
-.shape--cross {
-  width: clamp(64px, 9vw, 130px);
-  aspect-ratio: 1 / 1;
-  left: 8%;
-  top: -6%;
+.home-hero__flair--circles,
+.home-hero__flair--windmill {
+  height: max(1.9375rem, min(6.86084vw + 0.32949rem, 8.5625rem));
+  top: max(-5.75rem, min(-4.78964vw - 0.00242718rem, -1.125rem));
+  width: max(1.9375rem, min(6.86084vw + 0.32949rem, 8.5625rem));
+}
+.home-hero__flair--windmill { left: max(0.3125rem, min(0.711974vw + 0.145631rem, 1rem)); }
+.home-hero__flair--circles {
+  left: max(0.3125rem, min(0.323625vw + 0.23665rem, 0.625rem));
+  visibility: hidden;
+}
+.home-hero__flair--star {
+  bottom: max(0.5625rem, min(0.970874vw + 0.334951rem, 1.5rem));
+  height: max(2.5rem, min(7.11974vw + 0.831311rem, 9.375rem));
+  left: max(0.25rem, min(0.582524vw + 0.113471rem, 0.8125rem));
+  width: max(2.5rem, min(7.11974vw + 0.831311rem, 9.375rem));
+  visibility: hidden;
+}
+.home-hero__flair--bolt {
+  height: max(4.375rem, min(12.2977vw + 1.49272rem, 16.25rem));
+  left: 0;
+  top: max(0.0625rem, min(0.323625vw - 0.0133495rem, 0.375rem));
+  width: max(2.1875rem, min(6.14887vw + 0.746359rem, 8.125rem));
+  visibility: hidden;
+}
+/* the 25deg sits on the container so it can't collide with char12's rotationZ on the img */
+.home-hero__flair--worm {
+  bottom: max(-4.375rem, min(-2.589vw - 1.2682rem, -1.875rem));
+  height: max(3.125rem, min(8.34952vw + 1.16808rem, 11.1875rem));
+  left: 0;
+  transform: rotate(25deg);
+  width: max(3.125rem, min(8.34952vw + 1.16808rem, 11.1875rem));
+}
+.home-hero__flair--worm img { object-fit: contain; }
+
+/* ── char2: the n flips ── */
+.home-hero__animate .flip { position: relative; }
+.home-hero__animate .flip__face--back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
 }
 
-/* Purple spring under "th" in anything */
-.shape--spring {
-  width: clamp(96px, 15vw, 220px);
-  aspect-ratio: 160 / 120;
-  right: 20%;
-  bottom: -8%;
-}
-
-/* ---------- Bottom flexbox ---------- */
-.hero-footer {
+/* ── char6: the slot machine hidden inside the t ── */
+.home-hero__animate .t .digits { position: absolute; inset: 0; visibility: hidden; }
+.home-hero__animate .t .digits > span {
+  position: absolute;
+  inset: 0;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  flex-wrap: wrap;
-}
-
-.tagline {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  max-width: 560px;
-}
-
-.brace {
-  font-size: clamp(4rem, 9vw, 8rem);
-  font-weight: 200;
-  line-height: 0.7;
-  color: var(--muted);
-  font-family: "Inter", sans-serif;
-}
-
-.tagline__text {
-  margin: 0;
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  line-height: 1.35;
-  color: var(--muted);
-}
-.tagline__text strong { color: var(--text); font-weight: 700; }
-
-/* Get GSAP CTA */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 12px 10px 26px;
-  border: 1.5px solid var(--green);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text);
-  font-size: 1.05rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.25s ease, transform 0.25s ease;
-}
-.cta:hover { background: rgba(10, 228, 72, 0.12); }
-.cta:hover .cta__circle { transform: translateY(3px); }
-
-.cta__circle {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  width: 34px; height: 34px;
-  border-radius: 50%;
+  color: var(--green);
+}
+
+/* ── char8/char9: two stacked copies rolling past each other ── */
+.home-hero__anything .a,
+.home-hero__anything .n { position: relative; overflow: hidden; }
+.home-hero__anything .a > span:last-of-type,
+.home-hero__anything .n > span:last-of-type { position: absolute; inset: 0; }
+
+/* ── char12: the h needs a window for the glyph to drop into ── */
+.home-hero__anything .h > span { overflow: hidden; }
+
+/* ── squiggle: quickTo-driven cursor parallax ── */
+.home-hero__squiggle {
+  position: absolute;
+  top: 50%; left: 50%;
+  translate: -50% -50%;
+  width: 120%;
+  max-width: none;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Promote only what animates continuously — the letters tween once and
+   GSAP's force3D:"auto" already handles them. */
+.home-hero__squiggle,
+.home-hero__flair--windmill,
+.home-hero__anything .i > span { will-change: transform; }
+
+/* ── CTA ── */
+.home-hero__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
   background: var(--green);
+  color: #0e100f;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
   transition: transform 0.25s ease;
 }
-.cta__circle svg {
-  width: 18px; height: 18px;
-  stroke: #04220f;
-  stroke-width: 2.2;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+.home-hero__button:hover { transform: translateY(-2px); }
+.button__arrow { width: 1.25rem; height: 1.25rem; display: block; }
+.button__arrow svg { width: 100%; height: 100%; }
 
-/* Elements that fade/slide in via GSAP start hidden to avoid FOUC */
-[data-reveal] { opacity: 0; }
-
-@media (max-width: 720px) {
-  .hero-footer { align-items: flex-start; }
-  .shape--spring { right: 6%; }
+@media (prefers-reduced-motion: reduce) {
+  .home-hero__heading-text > span { visibility: visible; }
 }
