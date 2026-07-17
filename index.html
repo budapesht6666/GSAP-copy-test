@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animate anything — GSAP hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Promo banner -->
+  <div class="promo-banner">
+    Join our CodeTV Hackathon &amp; win swag!
+  </div>
+
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <a href="#" class="logo" data-reveal>gsap</a>
+      <button class="menu-btn" type="button" data-reveal>
+        <span>Menu</span>
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8" />
+          <line x1="4" y1="16" x2="20" y2="16" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero -->
+    <main class="hero">
+      <div class="hero__stage">
+        <h1 class="title" aria-label="Animate anything">
+          <span class="title__line title__line--1 split">Animate</span>
+          <span class="title__line title__line--2 split">anything</span>
+        </h1>
+
+        <!-- Decorative 3D-ish shapes -->
+        <div class="shape shape--cross" data-depth="0.05" aria-hidden="true">
+          <div class="shape__inner">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gradCross" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff9d2f" />
+                  <stop offset="55%" stop-color="#ff5e3a" />
+                  <stop offset="100%" stop-color="#ff3d81" />
+                </linearGradient>
+                <filter id="softCross" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#ff3d81" flood-opacity="0.35" />
+                </filter>
+              </defs>
+              <g filter="url(#softCross)">
+                <rect x="46" y="6" width="28" height="108" rx="14" fill="url(#gradCross)" transform="rotate(45 60 60)" />
+                <rect x="46" y="6" width="28" height="108" rx="14" fill="url(#gradCross)" transform="rotate(-45 60 60)" />
+                <rect x="46" y="6" width="28" height="40" rx="14" fill="#ffffff" opacity="0.18" transform="rotate(45 60 60)" />
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="shape shape--spring" data-depth="0.09" aria-hidden="true">
+          <div class="shape__inner">
+            <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="gradSpring" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#b16bff" />
+                  <stop offset="100%" stop-color="#6a2bd9" />
+                </linearGradient>
+                <filter id="softSpring" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#6a2bd9" flood-opacity="0.4" />
+                </filter>
+              </defs>
+              <path
+                d="M14 78 C14 44 46 44 46 60 C46 82 20 82 20 52 C20 30 54 30 54 54 C54 84 26 86 30 44 C33 18 70 22 70 52
+                   L138 52 C150 52 150 34 138 34 C128 34 128 46 138 46 L150 46"
+                fill="none"
+                stroke="url(#gradSpring)"
+                stroke-width="15"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                filter="url(#softSpring)"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom flexbox -->
+    <footer class="hero-footer">
+      <div class="tagline" data-reveal>
+        <span class="brace brace--left" aria-hidden="true">{</span>
+        <p class="tagline__text">
+          <strong>GSAP</strong> – A wildly robust JavaScript animation library built for professionals
+        </p>
+        <span class="brace brace--right" aria-hidden="true">}</span>
+      </div>
+
+      <button class="cta" type="button" data-reveal>
+        <span>Get GSAP</span>
+        <span class="cta__circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="17" />
+            <polyline points="6 12 12 18 18 12" />
+          </svg>
+        </span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- GSAP + SplitText (free CDN, no auth token needed since Webflow made all plugins free) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
