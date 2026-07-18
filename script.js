@@ -1,4 +1,4 @@
-gsap.registerPlugin(DrawSVGPlugin);
+gsap.registerPlugin(DrawSVGPlugin, ScrollToPlugin);
 
 /**
  * Hero choreography rebuilt from parameters read off gsap.com's own bundle
@@ -26,6 +26,22 @@ class HomeHero {
 
     this.createTimeline();
     this.initSquiggleMouseMovement();
+    this.bindButton();
+  }
+
+  /* CTA scrolls smoothly down to the carousel (screen 2). */
+  bindButton() {
+    const target = document.querySelector('[data-block="car-gallery"]');
+    if (!this.DOM.button || !target) return;
+    this.DOM.button.addEventListener('click', (e) => {
+      e.preventDefault();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      gsap.to(window, {
+        duration: reduce ? 0 : 1,
+        ease: 'power2.inOut',
+        scrollTo: { y: target, autoKill: false },
+      });
+    });
   }
 
   initSquiggleMouseMovement() {
